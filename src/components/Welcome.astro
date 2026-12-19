@@ -1,4 +1,5 @@
 ---
+import HomeAssistant from './HomeAssistant.astro';
 import ImageGallery from './ImageGallery.astro';
 import StoreBadges from './StoreBadges.astro';
 import Screen1 from '../assets/Screenshot1.png';
@@ -22,7 +23,7 @@ const features = [
 	{
 		num: '03',
 		title: 'Home Assistant ready',
-		text: 'Add it as a Generic Camera in seconds. Also works with VLC and Frigate.',
+		text: 'HACS integration with a two-way audio Talk button. Also works with VLC and Frigate.',
 	},
 	{
 		num: '04',
@@ -125,6 +126,7 @@ const screenshots = [
 			}
 		</div>
 	</section>
+	<HomeAssistant />
 	<section class='max-w-6xl mx-auto px-6 pb-24'>
 		<h2
 			class='text-xs font-bold tracking-[0.3em] uppercase text-center text-muted-foreground mb-10'

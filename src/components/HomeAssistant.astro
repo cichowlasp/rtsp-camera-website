@@ -1,0 +1,155 @@
+---
+const integrationRepo = 'https://github.com/cichowlasp/rtsp-camera-integration';
+const haInstallUrl =
+	'https://my.home-assistant.io/redirect/marketplace_repository/?owner=cichowlasp&repository=rtsp-camera-integration&category=integration';
+
+const highlights = [
+	{
+		title: 'Talk button',
+		text: 'Two-way audio over the RTSP backchannel: press Talk in Home Assistant 2026.11+ and speak through the phone’s speaker.',
+	},
+	{
+		title: 'One-step setup',
+		text: 'Install RTSP Camera from HACS or the Marketplace, enter the RTSP URL, and the snapshot URL is derived automatically.',
+	},
+	{
+		title: 'Full camera entity',
+		text: 'Live H.264 + AAC stream, snapshots, availability status and its own device entry — with local brand icons.',
+	},
+	{
+		title: '100% local',
+		text: 'Video, audio and talk traffic stay on your home network through go2rtc — no cloud relay or subscription.',
+	},
+];
+
+const steps = [
+	'Add the integration repository in HACS → Custom repositories (category Integration), or open the Marketplace link.',
+	'Restart Home Assistant, then go to Settings → Devices & Services → Add Integration → RTSP Camera.',
+	'Paste the RTSP URL from the app, enable Settings → System → Labs → Two-way audio, and open the camera live view.',
+];
+---
+
+<section id='home-assistant' class='max-w-6xl mx-auto px-6 pb-24'>
+	<div
+		class='rounded-3xl border border-border bg-card p-8 md:p-12 shadow-xl shadow-black/5'
+	>
+		<div class='max-w-3xl'>
+			<p
+				class='text-xs font-bold tracking-[0.3em] uppercase text-primary mb-4'
+			>
+				Home Assistant integration
+			</p>
+			<h2
+				class='text-3xl md:text-4xl font-black tracking-tighter uppercase text-foreground mb-4'
+			>
+				Two-way audio, built into Home Assistant
+			</h2>
+			<p class='text-lg text-muted-foreground leading-relaxed mb-8'>
+				The free, open-source <strong class='text-foreground'>RTSP Camera</strong>
+				integration adds the phone as a proper camera entity and unlocks Home
+				Assistant’s native <strong class='text-foreground'>Talk</strong> button.
+				Listen live, see snapshots, and talk back through the phone’s speaker
+				right from the dashboard.
+			</p>
+		</div>
+
+		<div class='grid grid-cols-1 md:grid-cols-2 gap-8 mb-12'>
+			{
+				highlights.map((item) => (
+					<div class='space-y-2'>
+						<h3 class='font-black uppercase tracking-widest text-sm text-primary'>
+							{item.title}
+						</h3>
+						<p class='text-muted-foreground leading-relaxed'>
+							{item.text}
+						</p>
+					</div>
+				))
+			}
+		</div>
+
+		<div class='grid grid-cols-1 lg:grid-cols-2 gap-10 items-start'>
+			<div>
+				<h3
+					class='text-xs font-bold tracking-[0.25em] uppercase text-muted-foreground mb-5'
+				>
+					Set it up in three steps
+				</h3>
+				<ol class='space-y-4'>
+					{
+						steps.map((step, index) => (
+							<li class='flex items-start gap-4'>
+								<span class='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary text-sm font-black'>
+									{index + 1}
+								</span>
+								<span class='text-muted-foreground leading-relaxed'>
+									{step}
+								</span>
+							</li>
+						))
+					}
+				</ol>
+				<p class='text-sm text-muted-foreground mt-6'>
+					Need Home Assistant 2026.11 or newer for two-way audio. Microphone
+					access in a browser requires HTTPS or localhost. Prefer the built-in
+					Generic Camera? That still works too — you’ll just miss the Talk
+					button.
+				</p>
+			</div>
+
+			<div
+				class='rounded-2xl border border-border bg-background/60 p-6 md:p-8 flex flex-col gap-4'
+			>
+				<p
+					class='text-xs font-bold tracking-[0.25em] uppercase text-muted-foreground'
+				>
+					Integration repository
+				</p>
+				<a
+					href={integrationRepo}
+					class='font-mono text-sm md:text-base font-bold text-foreground hover:text-primary transition-colors break-all'
+					target='_blank'
+					rel='noopener noreferrer'
+				>
+					github.com/cichowlasp/rtsp-camera-integration
+				</a>
+				<div class='flex flex-col sm:flex-row gap-3 mt-2'>
+					<a
+						href={integrationRepo}
+						target='_blank'
+						rel='noopener noreferrer'
+						class='inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:opacity-90 transition-all hover:scale-[1.02] active:scale-95'
+					>
+						View on GitHub
+						<svg
+							xmlns='http://www.w3.org/2000/svg'
+							width='14'
+							height='14'
+							viewBox='0 0 24 24'
+							fill='none'
+							stroke='currentColor'
+							stroke-width='3'
+							stroke-linecap='round'
+							stroke-linejoin='round'
+						>
+							<path d='M5 12h14m-7-7 7 7-7 7' />
+						</svg>
+					</a>
+					<a
+						href={haInstallUrl}
+						target='_blank'
+						rel='noopener noreferrer'
+						class='inline-flex items-center justify-center gap-2 rounded-full border border-border bg-secondary/30 px-5 py-3 text-sm font-bold text-foreground hover:bg-secondary/50 transition-all hover:scale-[1.02] active:scale-95'
+					>
+						Open in Home Assistant
+					</a>
+				</div>
+				<p class='text-xs text-muted-foreground leading-relaxed mt-1'>
+					The integration is published on GitHub and is being submitted to the
+					HACS default catalog. You can install it right away as a custom
+					repository.
+				</p>
+			</div>
+		</div>
+	</div>
+</section>

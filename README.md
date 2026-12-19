@@ -11,6 +11,7 @@ src/
     [slug].astro        # Renders legal content (privacy)
   components/
     Welcome.astro       # Hero + features + gallery
+    HomeAssistant.astro # Home Assistant HACS integration section
     Navigation.astro    # Sticky nav + theme toggle
     Footer.astro        # Footer
   content/legal/
